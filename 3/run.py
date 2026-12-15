@@ -17,12 +17,11 @@ print(mapLines)
 for lineIndex, mapLine in enumerate(map):
     for charIndex, char in enumerate(mapLine):
         numberOfDownLookups = []
-        if char == '#':
+        if char == '#' and charIndex < len(mapLine) - 1:
             mapLineFromCurrent = mapLine[charIndex:]
             currentCharsToLeft = 0
             print(mapLineFromCurrent)
             for index, charLookup in enumerate(mapLineFromCurrent):
-                print(charLookup + ' ' + str(index) + ' ' + str(len(mapLineFromCurrent) - 1))
                 if charLookup == '#' and index < len(mapLineFromCurrent) - 1:
                     numberOfDownLookups.append(currentCharsToLeft)
                 currentCharsToLeft = currentCharsToLeft + 1
