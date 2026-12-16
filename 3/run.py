@@ -12,23 +12,23 @@ for i in mapLines:
 
 numberOfSquares = 0
 
-print(mapLines)
-
 for lineIndex, mapLine in enumerate(map):
-    for charIndex, char in enumerate(mapLine):
-        numberOfDownLookups = []
-        if char == '#' and charIndex < len(mapLine) - 1:
-            mapLineFromCurrent = mapLine[charIndex:]
-            currentCharsToLeft = 0
-            print(mapLineFromCurrent)
-            for index, charLookup in enumerate(mapLineFromCurrent):
-                if charLookup == '#' and index < len(mapLineFromCurrent) - 1:
-                    numberOfDownLookups.append(currentCharsToLeft)
-                currentCharsToLeft = currentCharsToLeft + 1
+    if(lineIndex < len(map) - 1):
+        for charIndex, char in enumerate(mapLine):
+            numberOfDownLookups = []
+            if char == '#' and charIndex < len(mapLine) - 1:
+                mapLineFromCurrent = mapLine[charIndex+1:]
+                currentCharsToLeft = 1
+                for index, charLookup in enumerate(mapLineFromCurrent):
+                    if charLookup == '#':
+                        numberOfDownLookups.append(currentCharsToLeft)
+                    currentCharsToLeft = currentCharsToLeft + 1
 
-        # print(numberOfDownLookups)
-        # for offset in numberOfDownLookups:
-        #     if map[lineIndex + offset][charIndex] == '#' and map[lineIndex + offset][charIndex + offset] == '#':
-        #        numberOfSquares += numberOfSquares
+            for offset in numberOfDownLookups:
+                # print(map[lineIndex + offset][charIndex + offset])
+                lineOffset = lineIndex + offset
+                charOffset = charIndex + offset
+                if lineOffset < len(map) and charOffset < len(map[lineOffset]) and map[lineOffset][charIndex] == '#' and map[lineOffset][charOffset] == '#':
+                    numberOfSquares = 1 + numberOfSquares
 
-# print(numberOfSquares)
+print(numberOfSquares)
